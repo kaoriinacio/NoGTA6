@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "version": "4.0",
+  "description": "__MSG_extDescription__",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "NoGTA6",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "words.js",
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAySngQyD4hdQLI/gWX467Y/HytliPa+qTC3R6Ylc+QgyzSbYWLNdastoJcVwqRfX1Iob/WDtBkfMcN739Sh4yh2lqce9cAsBEK9AwdkQtJ2SCVNlm9ZyAPYR2422jKB9CL6brwNO8HQALZismTgNdffCuh3hOK+87MQEn4U4KiXWOTWqUVzPPg3M/2jaGt1v06gDX3qRR9tP9SJvHYorIz1y0afrxMxNopHGGIlCnY3FImrw7vBEd9rDk/wWutviAxckh0EzTKg620pkvcY5sPtdArCg48W1Ajlu8FcL+25IDNWN/ih59uUpvQfTGEOT8dntTmUM72AzkWEK8tJqiDQIDAQAB"
+}

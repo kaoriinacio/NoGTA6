@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR" data-i18n-title="app.name">
+<head>
+<meta charset="utf-8">
+<title>NoGTA6</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <div class="head">
+    <h1><img class="logo" src="icons/icon48.png" alt="">NoGTA6</h1>
+    <span id="status" class="pill"></span>
+  </div>
+
+  <div class="card tight">
+    <div class="row">
+      <div class="grow"><b data-i18n="ext.title"></b><small data-i18n="ext.sub"></small></div>
+      <label class="switch"><input type="checkbox" id="sw-enabled" data-i18n-aria="ext.title"><span class="track"></span></label>
+    </div>
+    <div class="row">
+      <div class="grow"><b data-i18n="gta5.title"></b><small data-i18n="gta5.sub"></small></div>
+      <label class="switch"><input type="checkbox" id="sw-gta5" data-i18n-aria="gta5.title"><span class="track"></span></label>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="tab">0</b><span data-i18n="stats.tab"></span></div>
+    <div class="stat"><b id="total">0</b><span data-i18n="stats.total"></span></div>
+  </div>
+
+  <h3 data-i18n="list.hosts"></h3>
+  <ul class="list" id="hosts"></ul>
+  <h3 data-i18n="list.words"></h3>
+  <ul class="list" id="words"></ul>
+
+  <div class="btns">
+    <button class="btn" id="btn-pause" type="button"></button>
+    <button class="btn primary" id="btn-options" type="button" data-i18n="btn.settings"></button>
+  </div>
+  <p class="foot">
+    <button class="link" id="btn-leak" type="button" data-i18n="btn.leak"></button> ·
+    <button class="link" id="reset" type="button" data-i18n="btn.resetStats"></button>
+  </p>
+  <div class="langbox"><select id="lang" data-i18n-aria="lang.aria">
+    <option value="" data-i18n="lang.auto"></option>
+    <option value="pt">Português</option>
+    <option value="en">English</option>
+  </select></div>
+
+  <script src="words.js"></script>
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">NoGTA6</string>
-    <string name="service_desc">Reads the text visible on screen to hide GTA 6 spoilers. Nothing is stored or sent anywhere.</string>
-</resources>

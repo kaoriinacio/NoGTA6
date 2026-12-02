@@ -1,0 +1,39 @@
+name: CI
+
+# Runs the tests on every push / pull request.
+# When you publish a Release, it also zips the extension and attaches it to that Release.
+# Roda os testes a cada push / pull request.
+# Quando você publica um Release, também gera o .zip da extensão e anexa nesse Release.
+on:
+  push:
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test
+      - name: Check manifest
+        run: node -e "const m=require('./extension/manifest.json'); if(m.manifest_version!==3) process.exit(1); console.log(m.name, m.version)"
+
+  package:
+    if: github.event_name == 'release'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip the extension
+        run: cd extension && zip -r "../NoGTA6-extension-${{ github.event.release.tag_name }}.zip" . -x ".*"
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.event.release.tag_name }}" NoGTA6-extension-*.zip --clobber --repo "${{ github.repository }}"

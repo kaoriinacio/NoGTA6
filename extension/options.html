@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR" data-i18n-title="options.title">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoGTA6 · Configurações</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+  <header class="top">
+    <div class="brand"><img class="logo" src="icons/icon48.png" alt=""> <b>NoGTA6</b> <span class="muted" data-i18n="app.tagline"></span></div>
+    <div class="top-right">
+      <span id="saved" class="saved" aria-live="polite"></span>
+      <span id="status" class="pill"></span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="geral" data-i18n="tab.general"></button>
+    <button type="button" role="tab" data-tab="palavras" data-i18n="tab.words"></button>
+    <button type="button" role="tab" data-tab="liberados" data-i18n="tab.allowed"></button>
+    <button type="button" role="tab" data-tab="testar" data-i18n="tab.test"></button>
+    <button type="button" role="tab" data-tab="backup" data-i18n="tab.backup"></button>
+  </nav>
+
+  <main>
+    <!-- ================= GERAL ================= -->
+    <section id="tab-geral" class="panel">
+      <div class="card">
+        <h2 data-i18n="state.title"></h2>
+        <div class="row">
+          <div class="grow"><b data-i18n="state.on"></b><small data-i18n="state.on.sub"></small></div>
+          <label class="switch"><input type="checkbox" id="sw-enabled" data-i18n-aria="state.on"><span class="track"></span></label>
+        </div>
+        <div class="row">
+          <div class="grow"><b data-i18n="pause.title"></b><small id="pause-info"></small></div>
+          <div class="btns">
+            <button class="btn small" id="p-1h" type="button" data-i18n="pause.1h"></button>
+            <button class="btn small" id="p-24h" type="button" data-i18n="pause.24h"></button>
+            <button class="btn small primary" id="p-resume" type="button" hidden data-i18n="pause.resume"></button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="grow"><b data-i18n="expire.title"></b><small data-i18n="expire.sub"></small></div>
+          <div class="btns">
+            <input type="date" id="expire" data-i18n-aria="expire.aria">
+            <button class="btn small" id="expire-clear" type="button" data-i18n="clear"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="gta5.card"></h2>
+        <div class="row">
+          <div class="grow"><b data-i18n="gta5.row"></b><small data-i18n="gta5.row.sub"></small></div>
+          <label class="switch"><input type="checkbox" id="sw-gta5" data-i18n-aria="gta5.row"><span class="track"></span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="mode.title"></h2>
+        <span class="hint" data-i18n="mode.hint"></span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="mode" value="normal">
+            <div><b data-i18n="mode.normal.t"></b><small data-i18n="mode.normal.d"></small></div></label>
+          <label class="opt"><input type="radio" name="mode" value="paranoid">
+            <div><b data-i18n="mode.paranoid.t"></b><small data-i18n="mode.paranoid.d"></small></div></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="comments.title"></h2>
+        <span class="hint" data-i18n="comments.hint"></span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="commentsMode" value="filter">
+            <div><b data-i18n="comments.filter.t"></b><small data-i18n="comments.filter.d"></small></div></label>
+          <label class="opt"><input type="radio" name="commentsMode" value="hide">
+            <div><b data-i18n="comments.hide.t"></b><small data-i18n="comments.hide.d"></small></div></label>
+          <label class="opt"><input type="radio" name="commentsMode" value="off">
+            <div><b data-i18n="comments.off.t"></b><small data-i18n="comments.off.d"></small></div></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PALAVRAS ================= -->
+    <section id="tab-palavras" class="panel">
+      <div class="card">
+        <h2 data-i18n="how.title"></h2>
+        <p class="muted"><b style="color:var(--accent2)" data-i18n="how.strong"></b><span data-i18n="how.strong.t"></span>
+          <b style="color:var(--warn)" data-i18n="how.weak"></b><span data-i18n="how.weak.t"></span>
+          <span data-i18n="how.click"></span></p>
+      </div>
+
+      <div id="groups"></div>
+
+      <div class="card">
+        <h2 data-i18n="ctx.title"></h2>
+        <span class="hint" data-i18n="ctx.hint"></span>
+        <div class="chips" id="ctx-default"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="own.title"></h2>
+        <span class="hint" data-i18n-rich="own.hint"></span>
+        <label class="field-label" for="in-extraStrong" data-i18n="own.strong"></label>
+        <div id="ti-extraStrong"></div>
+        <label class="field-label" for="in-extraWeak" data-i18n="own.weak"></label>
+        <div id="ti-extraWeak"></div>
+        <label class="field-label" for="in-extraContext" data-i18n="own.ctx"></label>
+        <div id="ti-extraContext"></div>
+      </div>
+    </section>
+
+    <!-- ================= LIBERADOS ================= -->
+    <section id="tab-liberados" class="panel">
+      <div class="card">
+        <h2 data-i18n="allow.channels.title"></h2>
+        <span class="hint" data-i18n="allow.channels.hint"></span>
+        <div id="ti-allowChannels"></div>
+      </div>
+      <div class="card">
+        <h2 data-i18n="allow.sites.title"></h2>
+        <span class="hint" data-i18n="allow.sites.hint"></span>
+        <div id="ti-allowSites"></div>
+      </div>
+      <div class="card">
+        <h2 data-i18n="allow.phrases.title"></h2>
+        <span class="hint" data-i18n-rich="allow.phrases.hint"></span>
+        <div id="ti-allowPhrases"></div>
+      </div>
+    </section>
+
+    <!-- ================= TESTAR ================= -->
+    <section id="tab-testar" class="panel">
+      <div class="card">
+        <h2 data-i18n="test.title"></h2>
+        <span class="hint" data-i18n="test.hint"></span>
+        <textarea id="t-input" data-i18n-ph="test.ph"></textarea>
+        <div id="t-result" class="result"></div>
+        <div id="t-add" hidden><p class="hint tip" data-i18n="test.tip"></p><button class="btn small" id="t-add-btn" type="button" data-i18n="test.add"></button></div>
+        <div class="chips" style="margin-top:12px" id="t-examples"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="recent.title"></h2>
+        <span class="hint" data-i18n="recent.hint"></span>
+        <ul class="list recent" id="recent-list"></ul>
+        <div class="btns"><button class="btn small" id="recent-clear" type="button" data-i18n="recent.clear"></button></div>
+      </div>
+    </section>
+
+    <!-- ================= BACKUP ================= -->
+    <section id="tab-backup" class="panel">
+      <div class="card">
+        <h2 data-i18n="bk.title"></h2>
+        <span class="hint" data-i18n="bk.hint"></span>
+        <div class="btns">
+          <button class="btn" id="bk-export" type="button" data-i18n="bk.export"></button>
+          <button class="btn" id="bk-import" type="button" data-i18n="bk.import"></button>
+          <input type="file" id="bk-file" accept="application/json,.json" hidden>
+        </div>
+        <p id="bk-msg" class="hint" style="margin-top:10px" aria-live="polite"></p>
+      </div>
+      <div class="card">
+        <h2 data-i18n="bk.danger"></h2>
+        <div class="btns">
+          <button class="btn danger" id="bk-reset" type="button" data-i18n="bk.reset"></button>
+          <button class="btn danger" id="bk-stats" type="button" data-i18n="bk.resetStats"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="langbox"><select id="lang" data-i18n-aria="lang.aria">
+    <option value="" data-i18n="lang.auto"></option>
+    <option value="pt">Português</option>
+    <option value="en">English</option>
+  </select></div>
+
+  <script src="words.js"></script>
+  <script src="i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
