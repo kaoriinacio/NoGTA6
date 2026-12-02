@@ -1,3 +1,7 @@
+> ⚠️ **AVISO / NOTICE**
+> 🇧🇷 **Este projeto foi desenvolvido com o auxílio de Inteligência Artificial (Claude, da Anthropic).** Pode conter erros: revise o código e use por sua conta e risco.
+> 🇺🇸 **This project was developed with the help of Artificial Intelligence (Claude, by Anthropic).** It may contain mistakes: review the code and use it at your own risk.
+
 <p align="center">
   <img src="extension/icons/icon128.png" width="110" alt="NoGTA6 logo">
 </p>
